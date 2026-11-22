@@ -10,6 +10,14 @@ from rest_framework_simplejwt.views import TokenObtainPairView
 from .serializers import *
 
 # Create your views here.
+
+class ProfilView(generics.RetrieveUpdateAPIView):
+    serializer_class = ProfilSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_object(self):
+        return self.request.user
+
 class LoginView(TokenObtainPairView):
     serializer_class = LoginSerializer
 

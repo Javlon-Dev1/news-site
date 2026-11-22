@@ -8,4 +8,5 @@ urlpatterns = [
     path('auth/logout/', LogoutView.as_view()),
     path('auth/register/', RegisterView.as_view()),
 
+    path('profile/', ProfilView.as_view()),
 ]
