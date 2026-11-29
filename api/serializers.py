@@ -9,6 +9,31 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 User = get_user_model()
 
+class ChangePasswordSerializer(serializers.Serializer):
+    old_password = serializers.CharField(write_only=True)
+    new_password = serializers.CharField(write_only=True)
+    new_password2 = serializers.CharField(write_only=True)
+
+    class Meta:
+        def validate_old_password(self, value):
+            user = self.context['request'].user
+            if not user.check_password(value):
+                raise serializers.ValidationError("Eski parol noto'g'ri!")
+            return value
+
+        def validate_new_password(self, value):
+            validate_password(value, self.context['request'].user)
+            return value
+
+        def validate(self, attrs):
+            if attrs['new_password'] != attrs['new_password2']:
+                raise serializers.ValidationError({'new_password2': "Parol mos kelmadi!"})
+            return attrs
+        
+
+        
+    pass
+
 class ProfilSerializer(serializers.ModelSerializer):
     class Meta:
         model = User

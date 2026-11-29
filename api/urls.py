@@ -9,4 +9,6 @@ urlpatterns = [
     path('auth/register/', RegisterView.as_view()),
 
     path('profile/', ProfilView.as_view()),
+    path('home/', HomeView.as_view()),
+    path('change-password/', ChangePasswordView.as_view()),
 ]
