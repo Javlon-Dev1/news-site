@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Maqola — Kun gazetasi{% endblock %}
+{% block page_name %}article{% endblock %}
+{% block page_data %}data-slug="{{ request.resolver_match.kwargs.slug }}"{% endblock %}
+{% block content %}<main><div class="article-page" id="article-page"><p class="profile-loading">Maqola yuklanmoqda…</p></div></main>{% endblock %}
+{% block scripts %}<script src="{% static 'news.js' %}"></script>{% endblock %}

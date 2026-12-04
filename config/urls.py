@@ -15,9 +15,22 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.conf import settings
+from django.conf.urls.static import static
 from django.urls import path, include
+from django.views.generic import TemplateView
 
 urlpatterns = [
+    path('', TemplateView.as_view(template_name='home.html'), name='frontend-home'),
     path('admin/', admin.site.urls),
-    path('api/', include('api.urls'))
+    path('api/', include('api.urls')),
+    path('login/', TemplateView.as_view(template_name='login.html'), name='frontend-login'),
+    path('register/', TemplateView.as_view(template_name='register.html'), name='frontend-register'),
+    path('profile/', TemplateView.as_view(template_name='profile.html'), name='frontend-profile'),
+    path('search/', TemplateView.as_view(template_name='search.html'), name='frontend-search'),
+    path('category/<slug:slug>/', TemplateView.as_view(template_name='category.html'), name='frontend-category'),
+    path('news/<slug:slug>/', TemplateView.as_view(template_name='article.html'), name='frontend-article'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

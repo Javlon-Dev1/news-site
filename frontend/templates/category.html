@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Bo‘lim — Kun gazetasi{% endblock %}
+{% block page_name %}category{% endblock %}
+{% block page_data %}data-category="{{ request.resolver_match.kwargs.slug }}"{% endblock %}
+{% block content %}<main><div class="listing-head"><span class="eyebrow">YANGILIKLAR BO‘LIMI</span><h1 id="listing-title">Bo‘lim</h1><p id="listing-summary">Maqolalar yuklanmoqda…</p></div><div class="listing-grid" id="listing-grid"></div></main>{% endblock %}
+{% block scripts %}<script src="{% static 'news.js' %}"></script>{% endblock %}

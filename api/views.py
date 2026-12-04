@@ -6,6 +6,12 @@ from rest_framework import permissions, status, generics
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.views import TokenObtainPairView
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.filters import SearchFilter
+from django.db.models import Avg, Count, F
+from django.http import Http404
+
+
 
 from .serializers import *
 
@@ -75,6 +81,35 @@ class ChangePasswordView(APIView):
         return Response({'detail': "Parol muvofaqqiyatli o'zgartirildi!"})
     
 class SearchView(generics.ListAPIView):
-    queryset = News.objects.filter(status='published').annotate(
-        
-    )
+    queryset = News.objects.filter(status='published')
+
+    serializer_class = NewsSerializer
+
+    filter_backends = [
+        DjangoFilterBackend,
+        SearchFilter,
+    ]
+
+    filterset_fields = [
+        'category',
+        'tag',
+        'author',
+    ]
+
+    search_fields = [
+        'title',
+        'short_description',
+        'body',
+        'author__username',
+        'author__full_name',
+    ]
+
+class NewsViewCountView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request, slug):
+        updated = News.objects.filter(slug=slug, status='published').update(view_count=F('view_count') + 1)
+        if not updated:
+            raise Http404('News not found')
+        view_count = News.objects.values_list('view_count', flat=True).get(slug=slug)
+        return Response({'view_count': view_count})

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Kun gazetasi — Yangiliklar{% endblock %}
+{% block page_name %}home{% endblock %}
+{% block content %}
+<main>
+  <section class="lead-grid"><div class="lead-copy" id="lead-copy"></div><a class="lead-image image-frame" id="lead-image" href="/" aria-label="Yetakchi maqolani o‘qish"></a><div class="lead-side" id="lead-side"></div></section>
+  <div class="empty-state" id="home-empty" hidden></div>
+  <div class="content-grid" id="home-content">
+    <div class="main-column">
+      <section class="section-block"><div class="section-heading"><h2>Tanlanganlar</h2><a href="/category/featured/">Barchasini ko‘rish <span>→</span></a></div><div class="featured-grid" id="featured-grid"></div></section>
+      <section class="section-block"><div class="section-heading"><h2>Jahon</h2><a href="/category/jahon/">Barchasini ko‘rish <span>→</span></a></div><div class="world-grid" id="world-grid"></div></section>
+      <section class="section-block"><div class="section-heading"><h2>Madaniyat</h2><a href="/category/madaniyat/">Barchasini ko‘rish <span>→</span></a></div><div class="culture-grid" id="culture-grid"></div></section>
+      <section class="section-block"><div class="section-heading"><h2>Biznes</h2><a href="/category/biznes/">Barchasini ko‘rish <span>→</span></a></div><div class="business-grid" id="business-grid"></div></section>
+      <section class="section-block"><div class="section-heading"><h2>So‘nggi yangiliklar</h2><a href="/category/latest/">Barchasini ko‘rish <span>→</span></a></div><div class="latest-list" id="latest-list"></div></section>
+    </div>
+    <aside class="sidebar"><section class="side-block"><div class="section-heading"><h2>Oy mavzusi</h2></div><a class="monthly-story" id="monthly-story" href="/"></a></section><section class="side-block"><div class="section-heading"><h2>Ko‘p o‘qilgan</h2></div><ol class="popular-list" id="popular-list"></ol></section><section class="side-block"><div class="section-heading"><h2>Mualliflar</h2></div><div class="author-list" id="author-list"></div></section><a class="newsletter-card" href="mailto:obuna@kungazetasi.uz"><span class="eyebrow">KUNNING SARALANGAN XABARLARI</span><strong>Eng muhim voqealar — pochtangizda.</strong><span class="newsletter-cta">Yangiliklarga obuna bo‘ling <b>→</b></span></a></aside>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{% static 'news.js' %}"></script>{% endblock %}

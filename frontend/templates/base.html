@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  {% load static %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>{% block title %}Kun gazetasi{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body data-page="{% block page_name %}page{% endblock %}" {% block page_data %}{% endblock %}>
+  <div class="page-shell">
+    <div class="utility-bar"><a class="icon-button" href="/" aria-label="Bosh sahifa">☰</a><span class="utility-note">Mustaqil fikr. Ishonchli xabar.</span><div class="utility-actions"><span id="today-short"></span><a class="search-open" href="/search/" aria-label="Qidirish">⌕</a></div></div>
+    <header class="masthead">
+      <div class="masthead-date"><span>Bugungi son</span><strong id="today-long"></strong></div>
+      <a class="brand" href="/" aria-label="Kun gazetasi bosh sahifasi">Kun gazetasi</a>
+      <div class="masthead-actions"><a class="login-link" id="account-nav" href="/login/">Kirish</a><a class="subscribe-link" id="register-nav" href="/register/">Ro‘yxatdan o‘tish</a></div>
+    </header>
+    <nav class="main-nav" aria-label="Asosiy menyu">
+      <a class="nav-link" href="/">Bosh sahifa</a>
+      <a class="nav-link" href="/category/jahon/">Jahon</a>
+      <a class="nav-link" href="/category/madaniyat/">Madaniyat</a>
+      <a class="nav-link" href="/category/biznes/">Biznes</a>
+      <a class="nav-link" href="/category/latest/">So‘nggi</a>
+      <form class="nav-search" action="/search/" method="get"><input id="site-search-input" name="q" type="search" placeholder="Maqola qidirish…" aria-label="Maqola qidirish"><button aria-label="Qidirish">↵</button></form>
+    </nav>
+    <div class="ticker" id="ticker"><span class="ticker-label">BUGUN</span><div class="ticker-items" id="ticker-items"></div></div>
+    <div class="notice" id="site-notice" hidden></div>
+    {% block content %}{% endblock %}
+    <footer class="site-footer"><a class="footer-brand" href="/">Kun gazetasi</a><p>Har kuni — voqealarga teranroq nazar.</p><div><a href="/">Bosh sahifa</a><a href="mailto:tahririyat@kungazetasi.uz">Tahririyat bilan bog‘lanish</a><span>© <span id="year"></span> Kun gazetasi</span></div></footer>
+  </div>
+  <script src="{% static 'site.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

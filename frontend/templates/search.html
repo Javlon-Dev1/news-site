@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Qidiruv — Kun gazetasi{% endblock %}
+{% block page_name %}search{% endblock %}
+{% block page_data %}data-query="{{ request.GET.q|default:'' }}"{% endblock %}
+{% block content %}<main><div class="listing-head"><span class="eyebrow">QIDIRUV</span><h1 id="listing-title">Qidiruv natijalari</h1><p id="listing-summary">Maqolalar qidirilmoqda…</p></div><div class="listing-grid" id="listing-grid"></div></main>{% endblock %}
+{% block scripts %}<script src="{% static 'news.js' %}"></script>{% endblock %}

@@ -7,8 +7,10 @@ urlpatterns = [
     path('auth/refresh/', TokenRefreshView.as_view()),
     path('auth/logout/', LogoutView.as_view()),
     path('auth/register/', RegisterView.as_view()),
-
+    path('change-password/', ChangePasswordView.as_view()),
     path('profile/', ProfilView.as_view()),
     path('home/', HomeView.as_view()),
-    path('change-password/', ChangePasswordView.as_view()),
+    path('search/', SearchView.as_view()),
+    path('news/<slug:slug>/view/', NewsViewCountView.as_view(), name='news-view-count'),
+
 ]
