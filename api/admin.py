@@ -13,3 +13,11 @@ class CustomUserAdmin(UserAdmin):
 admin.site.register(Category)
 admin.site.register(Tag)
 admin.site.register(News)
+
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ('text', 'news', 'user', 'created_at', 'is_approved')
+    list_filter = ('is_approved', 'created_at')
+    list_editable = ('is_approved',)
+    search_fields = ('text', 'user__username', 'news__title')
+    readonly_fields = ('created_at',)

@@ -21,6 +21,19 @@
   });
   const searchInput = $("#site-search-input");
   if (searchInput && location.pathname === "/search/") searchInput.value = new URLSearchParams(location.search).get("q") || "";
+  const navigation = $("#site-navigation");
+  const menuToggle = $("#menu-toggle");
+  const mobileViewport = window.matchMedia("(max-width: 650px)");
+  const setNavigation = (open) => {
+    navigation.classList.toggle("is-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Menyuni yopish" : "Menyuni ochish");
+  };
+  if (mobileViewport.matches && currentPath !== "/search") setNavigation(false);
+  menuToggle.addEventListener("click", () => setNavigation(!navigation.classList.contains("is-open")));
+  navigation.addEventListener("click", event => {
+    if (mobileViewport.matches && event.target.closest(".nav-link")) setNavigation(false);
+  });
 
   window.newsStoriesPromise = fetch("/api/home/", { headers:{ Accept:"application/json" } }).then(response => {
     if (!response.ok) throw new Error("News API unavailable");

@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -113,3 +113,25 @@ class NewsViewCountView(APIView):
             raise Http404('News not found')
         view_count = News.objects.values_list('view_count', flat=True).get(slug=slug)
         return Response({'view_count': view_count})
+
+class CommentVeiw(APIView):
+
+    def get_permissions(self):
+        if self.request.method == 'POST':
+            return [permissions.IsAuthenticated()]
+
+        return [permissions.AllowAny()]
+
+    def post(self, request, pk):
+        user = request.user
+        news = get_object_or_404(News, id=pk)
+        serializer = CommentSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save(user=user, news=news)
+            return Response(serializer.data, status=201)
+        return Response(serializer.errors, status=400)
+
+    def get(self, request, pk):
+        comments = Comment.objects.filter(news_id=pk, is_approved=True)
+        serializer = CommentSerializer(comments, many=True)
+        return Response(serializer.data)

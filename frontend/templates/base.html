@@ -4,7 +4,7 @@
   {% load static %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5f0">
+  <meta name="theme-color" content="#ffffff">
   <title>{% block title %}Kun gazetasi{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,13 +14,14 @@
 </head>
 <body data-page="{% block page_name %}page{% endblock %}" {% block page_data %}{% endblock %}>
   <div class="page-shell">
-    <div class="utility-bar"><a class="icon-button" href="/" aria-label="Bosh sahifa">☰</a><span class="utility-note">Mustaqil fikr. Ishonchli xabar.</span><div class="utility-actions"><span id="today-short"></span><a class="search-open" href="/search/" aria-label="Qidirish">⌕</a></div></div>
+    <a class="skip-link" href="#main-content">Kontentga o‘tish</a>
+    <div class="utility-bar"><button class="icon-button" id="menu-toggle" type="button" aria-label="Menyuni ochish" aria-expanded="true" aria-controls="site-navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="utility-note">Mustaqil fikr. Ishonchli xabar.</span><div class="utility-actions"><span id="today-short"></span><a class="search-open" href="/search/" aria-label="Qidirish"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></a></div></div>
     <header class="masthead">
       <div class="masthead-date"><span>Bugungi son</span><strong id="today-long"></strong></div>
       <a class="brand" href="/" aria-label="Kun gazetasi bosh sahifasi">Kun gazetasi</a>
       <div class="masthead-actions"><a class="login-link" id="account-nav" href="/login/">Kirish</a><a class="subscribe-link" id="register-nav" href="/register/">Ro‘yxatdan o‘tish</a></div>
     </header>
-    <nav class="main-nav" aria-label="Asosiy menyu">
+    <nav class="main-nav is-open" id="site-navigation" aria-label="Asosiy menyu">
       <a class="nav-link" href="/">Bosh sahifa</a>
       <a class="nav-link" href="/category/jahon/">Jahon</a>
       <a class="nav-link" href="/category/madaniyat/">Madaniyat</a>
@@ -30,7 +31,7 @@
     </nav>
     <div class="ticker" id="ticker"><span class="ticker-label">BUGUN</span><div class="ticker-items" id="ticker-items"></div></div>
     <div class="notice" id="site-notice" hidden></div>
-    {% block content %}{% endblock %}
+    <div id="main-content" tabindex="-1">{% block content %}{% endblock %}</div>
     <footer class="site-footer"><a class="footer-brand" href="/">Kun gazetasi</a><p>Har kuni — voqealarga teranroq nazar.</p><div><a href="/">Bosh sahifa</a><a href="mailto:tahririyat@kungazetasi.uz">Tahririyat bilan bog‘lanish</a><span>© <span id="year"></span> Kun gazetasi</span></div></footer>
   </div>
   <script src="{% static 'site.js' %}"></script>

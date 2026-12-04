@@ -100,3 +100,11 @@ class NewsSerializer(serializers.ModelSerializer):
     class Meta:
         model = News
         fields = '__all__'
+
+class CommentSerializer(serializers.ModelSerializer):
+    user = UserSerializer(read_only=True)
+    news = NewsSerializer(read_only=True)
+    is_approved = serializers.BooleanField(read_only=True)
+    class Meta:
+        model = Comment
+        fields = ['user', 'news', 'text', 'is_approved', 'created_at']

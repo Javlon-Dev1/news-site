@@ -57,6 +57,55 @@
     $("#listing-summary").textContent=`${summary} ta maqola`;
     $("#listing-grid").innerHTML=stories.length?stories.map(s=>`<a class="listing-card" href="${link(s)}">${image(s)}${meta(s)}<h2>${esc(s.title)}</h2><p>${excerpt(s,180)}</p></a>`).join(""):empty("Bu bo‘limda hozircha maqola topilmadi.");
   }
+  function commentTokens() {
+    try { return JSON.parse(sessionStorage.getItem("kun-gazetasi-tokens") || "{}"); } catch { return {}; }
+  }
+  function commentLoginLink() {
+    const next=encodeURIComponent(location.pathname);
+    return `<div class="comment-signin"><p>Izoh qoldirish uchun hisobingizga kiring.</p><a href="/login/?next=${next}">Kirish</a><span>yoki</span><a href="/register/?next=${next}">ro‘yxatdan o‘tish</a></div>`;
+  }
+  async function commentRequest(story, text, retry=true) {
+    const tokens=commentTokens();
+    if(!tokens.access)throw new Error("Izoh yozish uchun tizimga kiring.");
+    const response=await fetch(`/api/comment/${story.id}/view/`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json",Authorization:`Bearer ${tokens.access}`},body:JSON.stringify({text})});
+    if(response.status===401&&retry&&tokens.refresh){
+      const refreshed=await fetch("/api/auth/refresh/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({refresh:tokens.refresh})});
+      if(refreshed.ok){const next=await refreshed.json();sessionStorage.setItem("kun-gazetasi-tokens",JSON.stringify({access:next.access,refresh:next.refresh||tokens.refresh}));return commentRequest(story,text,false)}
+    }
+    let payload=null;try{payload=await response.json()}catch{}
+    if(!response.ok){const detail=payload?.detail||Object.entries(payload||{}).map(([key,value])=>`${key}: ${Array.isArray(value)?value.join(" "):value}`).join("\n");throw new Error(detail||`Izoh yuborilmadi (${response.status}).`)}
+    return payload;
+  }
+  async function loadComments(story) {
+    const section=$("#comments-section");
+    if(!section)return;
+    section.hidden=false;
+    const list=$("#comments-list"),slot=$("#comment-form-slot");
+    if(!commentTokens().access)slot.innerHTML=commentLoginLink();
+    else slot.innerHTML=`<form class="comment-form" id="comment-form"><label for="comment-text">Izohingiz</label><textarea id="comment-text" name="text" rows="4" maxlength="3000" required placeholder="Maqola haqida fikringizni yozing…"></textarea><div class="comment-form-footer"><span>Izoh moderator tasdig‘idan keyin ko‘rinadi.</span><button class="form-submit" type="submit">Izoh yuborish <span>→</span></button></div><div class="form-error" hidden></div><div class="form-success" hidden></div></form>`;
+    try {
+      const response=await fetch(`/api/comment/${story.id}/view/`,{headers:{Accept:"application/json"}});
+      if(!response.ok)throw new Error(`Izohlar yuklanmadi (${response.status}).`);
+      const data=await response.json(),comments=Array.isArray(data)?data:(data.results||[]);
+      $("#comments-count").textContent=new Intl.NumberFormat("uz-UZ").format(comments.length);
+      list.innerHTML=comments.length?comments.map(comment=>{
+        const name=comment.user?.full_name||comment.user?.username||"O‘quvchi";
+        const created=comment.created_at?new Intl.DateTimeFormat("uz-UZ",{day:"numeric",month:"long",year:"numeric"}).format(new Date(comment.created_at)):"";
+        const hasAvatar=Boolean(comment.user?.avatar);
+        const avatar=`<img class="comment-avatar-image" src="${hasAvatar?esc(comment.user.avatar):""}" alt="" ${hasAvatar?"":"hidden"}><span class="comment-avatar-fallback" ${hasAvatar?"hidden":""}>${esc(name.slice(0,1))}</span>`;
+        return `<article class="comment-item"><div class="comment-avatar">${avatar}</div><div class="comment-content"><div class="comment-author">${esc(name)}<time>${esc(created)}</time></div><p>${esc(comment.text)}</p></div></article>`;
+      }).join(""):empty("Hozircha tasdiqlangan izoh yo‘q. Birinchi bo‘lib fikr bildiring.");
+      list.querySelectorAll(".comment-avatar-image").forEach(img=>img.addEventListener("error",()=>{img.hidden=true;img.nextElementSibling.hidden=false;}));
+    }catch(error){list.innerHTML=empty(error.message)}
+    const form=$("#comment-form");
+    if(form)form.addEventListener("submit",async event=>{
+      event.preventDefault();const button=form.querySelector("button"),errorBox=form.querySelector(".form-error"),success=form.querySelector(".form-success");
+      button.disabled=true;errorBox.hidden=true;success.hidden=true;
+      try{await commentRequest(story,new FormData(form).get("text").trim());form.reset();success.textContent="Izohingiz yuborildi. Moderator tasdiqlagach maqolada ko‘rinadi.";success.hidden=false}
+      catch(error){errorBox.textContent=error.message;errorBox.hidden=false}
+      finally{button.disabled=false}
+    });
+  }
   function renderArticle(stories, slug) {
     const story=stories.find(s=>String(s.slug)===slug);
     const page=$("#article-page");
@@ -64,10 +113,27 @@
     const paragraphs=esc(story.body||story.short_description||"").split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,"<br>")}</p>`).join("");
     document.title=`${story.title} — Kun gazetasi`;
     page.innerHTML=`<a class="article-back" href="/">← Bosh sahifaga qaytish</a><div class="article-byline"><span>${esc(category(story))}</span> · <span>${esc(author(story))}</span> · <span>${esc(date(story))}</span> · <span class="view-count">◉ ${viewCount(story)} ko‘rish</span></div><h1>${esc(story.title)}</h1><p class="article-deck">${excerpt(story,300)}</p><div class="article-hero image-frame">${story.image?`<img src="${esc(story.image)}" alt="${esc(story.title)}">`:""}</div><article class="article-body">${paragraphs}</article>`;
+    loadComments(story);
   }
   async function init() {
     const page=document.body.dataset.page;
     try {
+      if (page==="search") {
+        const query=new URLSearchParams(location.search).get("q")?.trim()||"";
+        let result;
+        if(query){
+          const response=await fetch(`/api/search/?search=${encodeURIComponent(query)}`,{headers:{Accept:"application/json"}});
+          if(!response.ok)throw new Error(`Qidiruv API xatosi (${response.status}).`);
+          result=await response.json();
+        }else{
+          result=await loadStories();
+        }
+        const stories=Array.isArray(result)?result:(Array.isArray(result.results)?result.results:[]);
+        const title=query?`“${query}” bo‘yicha qidiruv`:"Barcha maqolalar";
+        document.title=`${title} — Kun gazetasi`;
+        renderListing(title,stories);
+        return;
+      }
       const stories=await loadStories();
       if (page==="home") renderHome(stories);
       if (page==="article") {
@@ -87,21 +153,12 @@
         const filtered=slug==="latest"?stories:slug==="featured"?stories.filter(s=>s.is_featured):stories.filter(s=>categorySlug(s)===slug);
         const title=titles[slug]||"Bo‘lim"; document.title=`${title} — Kun gazetasi`; renderListing(title,filtered);
       }
-      if (page==="search") {
-        const query=new URLSearchParams(location.search).get("q")?.trim()||"";
-        let filtered=stories;
-        if(query){
-          const response=await fetch(`/api/search/?search=${encodeURIComponent(query)}`,{headers:{Accept:"application/json"}});
-          if(!response.ok)throw new Error(`Qidiruv API xatosi (${response.status}).`);
-          const result=await response.json();
-          filtered=Array.isArray(result)?result:(Array.isArray(result.results)?result.results:[]);
-        }
-        const title=query?`“${query}” bo‘yicha qidiruv`:"Barcha maqolalar"; document.title=`${title} — Kun gazetasi`; renderListing(title,filtered);
-      }
     } catch (error) {
-      showError("Yangiliklar API’siga ulanib bo‘lmadi. Django va ma’lumotlar bazasi ishlayotganini tekshiring.");
+      if (page==="search") showError(`Qidiruv bajarilmadi. ${error.message}`);
+      else showError("Yangiliklar API’siga ulanib bo‘lmadi. Django va ma’lumotlar bazasi ishlayotganini tekshiring.");
       if (page==="home") renderHome([]);
-      if (["article","category","search"].includes(page)) $("#listing-grid") && renderListing("Ma’lumot yuklanmadi",[]);
+      if (["article","category"].includes(page)) $("#listing-grid") && renderListing("Ma’lumot yuklanmadi",[]);
+      if (page==="search") $("#listing-grid") && renderListing("Qidiruvda xatolik",[]);
       if (page==="article") $("#article-page").innerHTML=empty(error.message);
     }
   }
