@@ -108,3 +108,11 @@ class CommentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Comment
         fields = ['user', 'news', 'text', 'is_approved', 'created_at']
+
+class SavedArticleSerializer(serializers.ModelSerializer):
+    user = UserSerializer(read_only=True)
+    article = NewsSerializer(read_only=True)
+
+    class Meta:
+        model = SavedArticle
+        fields = ['id', 'user', 'article', 'created_at']

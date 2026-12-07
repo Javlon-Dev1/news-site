@@ -14,6 +14,10 @@ admin.site.register(Category)
 admin.site.register(Tag)
 admin.site.register(News)
 
+@admin.register(SavedArticle)
+class SavedArticleAdmin(admin.ModelAdmin):
+    list_display = ('user', 'article', 'created_at')
+
 @admin.register(Comment)
 class CommentAdmin(admin.ModelAdmin):
     list_display = ('text', 'news', 'user', 'created_at', 'is_approved')

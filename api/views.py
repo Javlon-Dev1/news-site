@@ -135,3 +135,35 @@ class CommentVeiw(APIView):
         comments = Comment.objects.filter(news_id=pk, is_approved=True)
         serializer = CommentSerializer(comments, many=True)
         return Response(serializer.data)
+    
+class SavedArticleView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request, pk):
+        article = get_object_or_404(News, id=pk, status='published')
+        saved, created = SavedArticle.objects.get_or_create(
+            user=request.user, 
+            article=article
+            )
+        serializer = SavedArticleSerializer(saved)
+        if created:
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def get(self, request):
+        saved_article = SavedArticle.objects.filter(user=request.user)
+        serializer = SavedArticleSerializer(
+            saved_article,
+            many=True
+        )
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    
+    def delete(self, request, pk):
+        article = get_object_or_404(
+            SavedArticle, 
+            user=request.user, 
+            id=pk
+            )
+        article.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)

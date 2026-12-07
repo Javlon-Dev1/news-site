@@ -94,3 +94,16 @@ class Comment(models.Model):
     text = models.TextField()
     is_approved = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
+
+class SavedArticle(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    article = models.ForeignKey(News, on_delete=models.CASCADE, related_name='saved_articles')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'article'],
+                name='unique_user_saved_article'
+            )
+        ]

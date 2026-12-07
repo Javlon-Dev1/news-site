@@ -12,6 +12,8 @@ urlpatterns = [
     path('home/', HomeView.as_view()),
     path('search/', SearchView.as_view()),
     path('news/<slug:slug>/view/', NewsViewCountView.as_view(), name='news-view-count'),
-    path('comment/<int:pk>/view/', CommentVeiw.as_view(), name='news-comments')
+    path('comment/<int:pk>/view/', CommentVeiw.as_view(), name='news-comments'),
+    path('save-article/<int:pk>/view/', SavedArticleView.as_view(), name='save-article'),
+    path('save-articles/', SavedArticleView.as_view())
 
 ]
