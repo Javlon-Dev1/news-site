@@ -1,0 +1,6 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}Profil — Kun gazetasi{% endblock %}
+{% block page_name %}profile{% endblock %}
+{% block content %}<main><div class="profile-loading" id="profile-loading" aria-live="polite">Profil yuklanmoqda…</div><div id="profile-content" hidden></div></main>{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'frontend/js/account.js' %}"></script>{% endblock %}

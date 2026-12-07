@@ -1,0 +1,17 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}Ro‘yxatdan o‘tish — Kun gazetasi{% endblock %}
+{% block page_name %}register{% endblock %}
+{% block content %}
+<main><section class="auth-shell"><div class="auth-intro"><span class="eyebrow">YANGI O‘QUVCHI</span><h1>Hisob yarating</h1><p>Bir necha soniyada ro‘yxatdan o‘tib, Kun gazetasi hamjamiyatiga qo‘shiling.</p><div class="auth-rule"></div><a href="/">← Bosh sahifaga qaytish</a></div>
+  <div class="auth-panel"><form class="account-form" id="register-form"><div class="form-two-col">
+    <label>Ism-familiya<input name="full_name" autocomplete="name" placeholder="Ism Familiya"></label><label>Foydalanuvchi nomi<input name="username" autocomplete="username" required placeholder="foydalanuvchi"></label></div>
+    <label>Elektron pochta<input name="email" type="email" autocomplete="email" required placeholder="email@example.com"></label>
+    <label>Telefon raqami <span class="field-optional">(ixtiyoriy)</span><input name="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>
+    <div class="form-two-col"><label>Parol<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Kamida 8 belgi"></label>
+    <label>Parolni takrorlang<input name="password2" type="password" autocomplete="new-password" required placeholder="Parolni qayta kiriting"></label></div>
+    <div class="form-error" role="alert" hidden></div><button class="form-submit" type="submit">Hisob yaratish <span>→</span></button></form>
+    <p class="form-switch">Hisobingiz bormi? <a href="/login/">Kirish</a></p>
+  </div></section></main>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'frontend/js/account.js' %}"></script>{% endblock %}

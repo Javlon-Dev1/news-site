@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  {% load static %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="{% block description %}Kun gazetasi — kunning muhim xabarlari, jahon, madaniyat va biznes yangiliklari.{% endblock %}">
+  <title>{% block title %}Kun gazetasi{% endblock %}</title>
+  <link rel="preload" href="{% static 'frontend/fonts/dm-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'frontend/css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'frontend/css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'frontend/css/layout.css' %}">
+  <link rel="stylesheet" href="{% static 'frontend/css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'frontend/css/pages.css' %}">
+  <link rel="stylesheet" href="{% static 'frontend/css/responsive.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body data-page="{% block page_name %}page{% endblock %}" {% block page_data %}{% endblock %}>
+  <div class="page-shell">
+    <a class="skip-link" href="#main-content">Kontentga o‘tish</a>
+    <div class="utility-bar">
+      <button class="icon-button" id="menu-toggle" type="button" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="site-navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <span class="utility-note">Mustaqil fikr. Ishonchli xabar.</span>
+      <div class="utility-actions"><span id="today-short"></span><a class="search-open" href="/search/" aria-label="Qidirish">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg>
+      </a></div>
+    </div>
+    <header class="masthead">
+      <div class="masthead-date"><span>Bugungi son</span><strong id="today-long"></strong></div>
+      <a class="brand" href="/" aria-label="Kun gazetasi bosh sahifasi">Kun gazetasi</a>
+      <div class="masthead-actions">
+        <a class="login-link" id="account-nav" href="/login/">Kirish</a>
+        <a class="subscribe-link" id="register-nav" href="/register/">Ro‘yxatdan o‘tish</a>
+        <a class="profile-avatar-link" id="profile-avatar-nav" href="/profile/" aria-label="Profil sahifasi" hidden>
+          <img id="header-profile-image" alt="" hidden><span id="header-profile-initial" aria-hidden="true">K</span>
+        </a>
+      </div>
+    </header>
+    <nav class="main-nav" id="site-navigation" aria-label="Asosiy menyu">
+      <a class="nav-link" href="/">Bosh sahifa</a>
+      <a class="nav-link" href="/category/latest/">Yangiliklar</a>
+      <a class="nav-link mobile-register-link" id="mobile-register-nav" href="/register/">Ro‘yxatdan o‘tish</a>
+      <span class="nav-category-links" id="category-nav-links" aria-live="polite"></span>
+      <form class="nav-search" action="/search/" method="get">
+        <input id="site-search-input" name="q" type="search" placeholder="Maqola qidirish…" aria-label="Maqola qidirish">
+        <button type="submit" aria-label="Qidirish">↵</button>
+      </form>
+    </nav>
+    <div class="ticker" id="ticker"><span class="ticker-label">BUGUN</span><div class="ticker-items" id="ticker-items" aria-live="polite"></div></div>
+    <div class="notice" id="site-notice" role="status" hidden></div>
+    <div id="main-content" tabindex="-1">{% block content %}{% endblock %}</div>
+    <footer class="site-footer">
+      <a class="footer-brand" href="/">Kun gazetasi</a>
+      <p>Har kuni — voqealarga teranroq nazar.</p>
+      <div><a href="/">Bosh sahifa</a><a href="/category/latest/">Yangiliklar</a><a href="/#about">Gazeta haqida</a><a href="/#contact">Aloqa</a><span>© <span id="year"></span> Kun gazetasi</span></div>
+    </footer>
+  </div>
+  <script type="module" src="{% static 'frontend/js/site.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

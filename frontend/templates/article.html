@@ -1,7 +1,1 @@
-{% extends 'base.html' %}
-{% load static %}
-{% block title %}Maqola — Kun gazetasi{% endblock %}
-{% block page_name %}article{% endblock %}
-{% block page_data %}data-slug="{{ request.resolver_match.kwargs.slug }}"{% endblock %}
-{% block content %}<main><div class="article-page" id="article-page"><p class="profile-loading">Maqola yuklanmoqda…</p></div><section class="comments-section" id="comments-section" hidden><div class="comments-heading"><div><span class="eyebrow">MULOHAZALAR</span><h2>O‘quvchilar izohlari <span id="comments-count">0</span></h2></div></div><div class="comments-list" id="comments-list" aria-live="polite"></div><div class="comment-form-slot" id="comment-form-slot"></div></section></main>{% endblock %}
-{% block scripts %}<script src="{% static 'news.js' %}"></script>{% endblock %}
+{% extends 'frontend/article.html' %}

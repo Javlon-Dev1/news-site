@@ -1,0 +1,36 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}Kun gazetasi — Yangiliklar{% endblock %}
+{% block page_name %}home{% endblock %}
+{% block content %}
+<main>
+  <section class="lead-grid" aria-label="Asosiy yangiliklar" aria-busy="true">
+    <div class="lead-copy" id="lead-copy"><div class="skeleton-card" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <a class="lead-image image-frame skeleton-image" id="lead-image" href="/" aria-label="Yetakchi maqolani o‘qish" aria-hidden="true" tabindex="-1"></a>
+    <div class="lead-side" id="lead-side"><div class="skeleton-card" aria-hidden="true"><i></i><i></i></div></div>
+  </section>
+  <div class="empty-state" id="home-empty" hidden></div>
+  <div class="content-grid" id="home-content" hidden>
+    <div class="main-column">
+      <section class="section-block" id="featured-section">
+        <div class="section-heading"><h2>Tanlanganlar</h2><a href="/category/featured/">Barchasini ko‘rish <span>→</span></a></div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </section>
+      <div id="category-sections"></div>
+      <section class="section-block" id="latest-section">
+        <div class="section-heading"><h2>So‘nggi yangiliklar</h2><a href="/category/latest/">Barchasini ko‘rish <span>→</span></a></div>
+        <div class="latest-list" id="latest-list"></div>
+      </section>
+    </div>
+    <aside class="sidebar">
+      <section class="side-block" id="popular-section"><div class="section-heading"><h2>Ko‘p o‘qilgan</h2></div><ol class="popular-list" id="popular-list"></ol></section>
+      <section class="side-block"><div class="section-heading"><h2>Mualliflar</h2></div><div class="author-list" id="author-list"></div></section>
+    </aside>
+  </div>
+  <div class="site-info-grid">
+    <section class="site-info-card" id="about" aria-labelledby="about-title"><span class="eyebrow">BIZ HAQIMIZDA</span><h2 id="about-title">Kun gazetasi</h2><p>Saytda kunning dolzarb xabarlari, jahon, madaniyat va biznes mavzularidagi maqolalar jamlanadi.</p></section>
+    <section class="site-info-card" id="contact" aria-labelledby="contact-title"><span class="eyebrow">ALOQA</span><h2 id="contact-title">Tahririyat bilan bog‘laning</h2><p>Savol, taklif yoki xabar yuborish uchun tahririyatga yozing.</p><a class="contact-email" href="mailto:tahririyat@kungazetasi.uz">tahririyat@kungazetasi.uz</a></section>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'frontend/js/home.js' %}"></script>{% endblock %}

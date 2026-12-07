@@ -1,0 +1,13 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}Qidiruv — Kun gazetasi{% endblock %}
+{% block page_name %}search{% endblock %}
+{% block page_data %}data-query="{{ request.GET.q|default:'' }}"{% endblock %}
+{% block content %}
+<main class="listing-page">
+  <div class="listing-head"><span class="eyebrow">QIDIRUV</span><h1 id="listing-title">Qidiruv natijalari</h1><p id="listing-summary">Maqolalar qidirilmoqda…</p></div>
+  <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+  <button class="load-more-button" id="listing-more" type="button" hidden>Yana maqolalar</button>
+</main>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'frontend/js/listing.js' %}"></script>{% endblock %}

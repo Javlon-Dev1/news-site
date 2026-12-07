@@ -1,0 +1,14 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}Kirish — Kun gazetasi{% endblock %}
+{% block page_name %}login{% endblock %}
+{% block content %}
+<main><section class="auth-shell"><div class="auth-intro"><span class="eyebrow">XUSH KELIBSIZ</span><h1>Hisobingizga kiring</h1><p>Kun gazetasi bilan eng muhim voqealardan xabardor bo‘ling.</p><div class="auth-rule"></div><a href="/">← Bosh sahifaga qaytish</a></div>
+  <div class="auth-panel"><div class="form-success" id="auth-notice" role="status" hidden></div>
+    <form class="account-form" id="login-form"><label>Elektron pochta yoki foydalanuvchi nomi<input name="username" autocomplete="username" required placeholder="nomingiz yoki email@example.com"></label>
+    <label>Parol<input name="password" type="password" autocomplete="current-password" required placeholder="Parolingiz"></label>
+    <div class="form-error" role="alert" hidden></div><button class="form-submit" type="submit">Kirish <span>→</span></button></form>
+    <p class="form-switch">Hisobingiz yo‘qmi? <a href="/register/">Ro‘yxatdan o‘ting</a></p>
+  </div></section></main>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'frontend/js/account.js' %}"></script>{% endblock %}
