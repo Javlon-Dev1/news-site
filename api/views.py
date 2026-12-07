@@ -124,7 +124,7 @@ class CommentVeiw(APIView):
 
     def post(self, request, pk):
         user = request.user
-        news = get_object_or_404(News, id=pk)
+        news = get_object_or_404(News, id=pk, status='published')
         serializer = CommentSerializer(data=request.data)
         if serializer.is_valid():
             serializer.save(user=user, news=news)

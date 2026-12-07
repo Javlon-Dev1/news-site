@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from .models import *
+from .telegram import send_telegram_message
 
 # Register your models here.
 
@@ -10,9 +11,31 @@ class CustomUserAdmin(UserAdmin):
         ('Qoshimcha', {'fields': ('full_name', 'phone', 'avatar')}),
     )
 
+@admin.register(News)
+class NewsAdmin(admin.ModelAdmin):
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+
+        if obj.send_to_telegram and obj.status == 'published' and not obj.is_sent_to_telegram:
+            data = (
+                f"<b>{obj.title}</b>\n\n"
+                f"{obj.short_description}\n\n"
+                f"🌐 Batafsil saytimizda!"
+            )
+            file = obj.image
+            post_sended = send_telegram_message(photo=file, caption=data)
+
+            if post_sended:
+                obj.is_sent_to_telegram = True
+                obj.save(update_fields=['is_sent_to_telegram'])
+
+
+
+
+
 admin.site.register(Category)
 admin.site.register(Tag)
-admin.site.register(News)
+
 
 @admin.register(SavedArticle)
 class SavedArticleAdmin(admin.ModelAdmin):

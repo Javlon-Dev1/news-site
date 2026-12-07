@@ -30,6 +30,11 @@ DEBUG = config('DEBUG')
 ALLOWED_HOSTS = []
 
 
+TG_BOT_TOKEN=config('TG_BOT_TOKEN')
+TG_CHANNEL_URL=config('TG_CHANNEL_URL')
+TG_CHANNEL_ID=config('TG_CHANNEL_ID')
+
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -152,6 +157,13 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': config('EMAIL_HOST'),
+            'port': config('EMAIL_PORT', cast=int),
+            'use_tls': config('EMAIL_USE_TLS', cast=bool),
+            'username': config('EMAIL_HOST_USER'),
+            'password': config('EMAIL_HOST_PASSWORD'),
+        },
     },
 }

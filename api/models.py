@@ -29,12 +29,13 @@ class Category(models.Model):
         return self.name
 
 class Tag(models.Model):
-    name = models.CharField(50)
+    name = models.CharField(max_length=50)
     slug = models.SlugField(unique=True, blank=True)
 
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name
@@ -58,13 +59,14 @@ class News(models.Model):
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT)
     is_featured = models.BooleanField(default=False)
     send_to_telegram = models.BooleanField(default=True)
+    is_sent_to_telegram = models.BooleanField(default=False)
     view_count = models.PositiveIntegerField(default=0)
 
     meta_title = models.CharField(max_length=255, blank=True)
     meta_description = models.CharField(max_length=300, blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
-    uploated_at = models.DateTimeField(auto_now=True)
+    uploaded_at = models.DateTimeField(auto_now=True)
     published_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
@@ -94,6 +96,9 @@ class Comment(models.Model):
     text = models.TextField()
     is_approved = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.text
 
 class SavedArticle(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
