@@ -79,6 +79,29 @@ class ChangePasswordView(APIView):
         request.user.save()
 
         return Response({'detail': "Parol muvofaqqiyatli o'zgartirildi!"})
+
+class PasswordResetRequestView(APIView):
+
+    def post(self, request):
+        serializer = PasswordResetRequestSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response("Elektron pochtangizga parolni yangilashingiz uchun havola yubordik.", status=status.HTTP_200_OK)
+
+class PasswordResetConfirmView(APIView):
+
+    def post(self, request, uid, token):
+        data = request.data.copy()
+
+        data['uid'] = uid
+        data['token'] = token
+
+        serializer = PasswordResetConfirmSerializer(
+            data=data
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response("Parol muvofaqqiyat yangilandi!", status=status.HTTP_200_OK)
     
 class SearchView(generics.ListAPIView):
     queryset = News.objects.filter(status='published')

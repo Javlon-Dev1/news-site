@@ -1,11 +1,13 @@
 from rest_framework import serializers
 from .models import *
-
-
-from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
-
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+from django.contrib.auth.tokens import default_token_generator
+from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
+from django.utils.encoding import force_bytes
+from django.core.mail import send_mail
+from django.conf import settings
+from django.contrib.auth import get_user_model
 
 User = get_user_model()
 
@@ -29,6 +31,65 @@ class ChangePasswordSerializer(serializers.Serializer):
         if attrs['new_password'] != attrs['new_password2']:
             raise serializers.ValidationError({'new_password2': "Parol mos kelmadi!"})
         return attrs
+
+class PasswordResetRequestSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+
+    def validate_email(self, value):
+        user = User.objects.filter(email=value).first()
+
+        if user:
+            token = default_token_generator.make_token(user)
+            uid = urlsafe_base64_encode(force_bytes(user.pk))
+            reset_url = f"http://127.0.0.1:8000/login/?uid={uid}&token={token}"
+
+            send_mail(
+                subject='Parolni tiklash',
+                message=f"Parolni tiklash havolasi: {reset_url}",
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[user.email],
+            )
+        return value
+
+    def save(self, **kwargs):
+        email = self.validated_data['email']
+        user = User.objects.get(email=email)    
+        user.save() 
+
+class PasswordResetConfirmSerializer(serializers.Serializer):
+    uid = serializers.CharField()
+    token = serializers.CharField()
+    new_password = serializers.CharField(write_only=True)
+    new_password2 = serializers.CharField(write_only=True)
+
+    def validate(self, attrs):
+        if attrs['new_password'] != attrs['new_password2']:
+            raise serializers.ValidationError({
+                'new_password2': "Parollar bir xil emas!"
+            })
+
+        try:
+            validate_password(attrs['new_password'])
+            uid = urlsafe_base64_decode(attrs['uid']).decode()
+            user = User.objects.get(pk=uid)
+
+        except (ValueError, TypeError, OverflowError, User.DoesNotExist):
+            raise serializers.ValidationError({
+                'uid': "Foydalanuvchi identifikatori noto'g'ri!"
+            })
+
+        if not default_token_generator.check_token(user, attrs['token']):
+            raise serializers.ValidationError({
+                'token': "Token noto'g'i yoki muddati tugagan!"
+            })
+
+        self.user = user
+        return attrs
+
+    def save(self):
+        self.user.set_password(self.validated_data['new_password'])
+        self.user.save()
+        return self.user
 
 
 class ProfilSerializer(serializers.ModelSerializer):

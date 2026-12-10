@@ -15,4 +15,6 @@ urlpatterns = [
     path('comment/<int:pk>/view/', CommentVeiw.as_view(), name='news-comments'),
     path('save-article/<int:pk>/view/', SavedArticleView.as_view(), name='save-article'),
     path('save-articles/', SavedArticleView.as_view()),
+    path('password-reset/', PasswordResetRequestView.as_view()),
+    path("password-reset/<str:uid>/<str:token>/", PasswordResetConfirmView.as_view()),
 ]

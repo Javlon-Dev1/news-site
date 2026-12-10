@@ -3,12 +3,94 @@
 {% block title %}Kirish — Kun gazetasi{% endblock %}
 {% block page_name %}login{% endblock %}
 {% block content %}
-<main><section class="auth-shell"><div class="auth-intro"><span class="eyebrow">XUSH KELIBSIZ</span><h1>Hisobingizga kiring</h1><p>Kun gazetasi bilan eng muhim voqealardan xabardor bo‘ling.</p><div class="auth-rule"></div><a href="/">← Bosh sahifaga qaytish</a></div>
-  <div class="auth-panel"><div class="form-success" id="auth-notice" role="status" hidden></div>
-    <form class="account-form" id="login-form"><label>Elektron pochta yoki foydalanuvchi nomi<input name="username" autocomplete="username" required placeholder="nomingiz yoki email@example.com"></label>
-    <label>Parol<input name="password" type="password" autocomplete="current-password" required placeholder="Parolingiz"></label>
-    <div class="form-error" role="alert" hidden></div><button class="form-submit" type="submit">Kirish <span>→</span></button></form>
-    <p class="form-switch">Hisobingiz yo‘qmi? <a href="/register/">Ro‘yxatdan o‘ting</a></p>
-  </div></section></main>
+<main>
+  <section class="auth-shell">
+    <div class="auth-intro">
+      <span class="eyebrow" id="auth-intro-label">XUSH KELIBSIZ</span>
+      <h1 id="auth-intro-title">Hisobingizga kiring</h1>
+      <p id="auth-intro-description">Kun gazetasi bilan eng muhim voqealardan xabardor bo‘ling.</p>
+      <div class="auth-rule"></div>
+      <a href="/">← Bosh sahifaga qaytish</a>
+    </div>
+    <div class="auth-panel">
+      <section class="auth-view" id="login-view" aria-labelledby="auth-intro-title">
+        <div class="form-success" id="auth-notice" role="status" aria-live="polite" hidden></div>
+        <form class="account-form" id="login-form">
+          <label for="login-username">Elektron pochta yoki foydalanuvchi nomi
+            <input id="login-username" name="username" autocomplete="username" required placeholder="nomingiz yoki email@example.com">
+          </label>
+          <label for="login-password">Parol
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Parolingiz">
+          </label>
+          <div class="form-error" role="alert" hidden></div>
+          <button class="form-submit" type="submit">Kirish <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="form-switch login-form-links">
+          <span>Hisobingiz yo‘qmi? <a href="/register/">Ro‘yxatdan o‘ting</a></span>
+          <a href="/login/?view=password-reset" id="password-reset-open">Parolni unutdingizmi?</a>
+        </div>
+      </section>
+
+      <section class="auth-view" id="password-reset-request-view" aria-labelledby="auth-intro-title" hidden>
+        <form class="account-form" id="password-reset-request-form" novalidate>
+          <label for="password-reset-email">Elektron pochta
+            <input id="password-reset-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required placeholder="ism@example.com…">
+          </label>
+          <p class="password-reset-help">Hisobingizga bog‘langan manzilni kiriting. Agar u ro‘yxatdan o‘tgan bo‘lsa, tiklash havolasini yuboramiz.</p>
+          <div class="form-error" role="alert" hidden></div>
+          <div class="form-success" role="status" aria-live="polite" hidden></div>
+          <button class="form-submit auth-reset-submit" type="submit" data-idle-label="Havolani yuborish" data-loading-label="Yuborilmoqda…">
+            <span class="form-submit-label">Havolani yuborish</span>
+            <span class="password-reset-spinner" aria-hidden="true" hidden></span>
+            <span class="form-submit-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+        <p class="form-switch">Hisobingiz esingizga tushdimi? <a href="/login/">Kirish sahifasiga qayting</a></p>
+      </section>
+
+      <section class="auth-view" id="password-reset-confirm-view" aria-labelledby="auth-intro-title" hidden>
+        <p class="form-error" id="password-reset-link-error" role="alert" hidden></p>
+        <p class="form-switch" id="password-reset-retry" hidden>
+          <a href="/login/?view=password-reset">Yangi tiklash havolasini so‘rang</a>
+        </p>
+        <form class="account-form" id="password-reset-confirm-form" novalidate hidden>
+          <div class="password-reset-field">
+            <label for="password-reset-new">Yangi parol</label>
+            <div class="password-reset-control">
+              <input id="password-reset-new" name="new_password" type="password" autocomplete="new-password" minlength="8" required placeholder="Kamida 8 belgi…">
+              <button class="password-visibility-toggle" type="button" aria-label="Parolni ko‘rsatish" aria-pressed="false" aria-controls="password-reset-new" data-password-toggle="password-reset-new">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="password-reset-field">
+            <label for="password-reset-confirm">Yangi parolni takrorlang</label>
+            <div class="password-reset-control">
+              <input id="password-reset-confirm" name="new_password2" type="password" autocomplete="new-password" minlength="8" required placeholder="Parolni qayta kiriting…">
+              <button class="password-visibility-toggle" type="button" aria-label="Parolni ko‘rsatish" aria-pressed="false" aria-controls="password-reset-confirm" data-password-toggle="password-reset-confirm">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="password-reset-help">Parol kamida 8 ta belgidan iborat bo‘lishi kerak.</p>
+          <div class="form-error" role="alert" hidden></div>
+          <button class="form-submit auth-reset-submit" type="submit" data-idle-label="Parolni yangilash" data-loading-label="Saqlanmoqda…">
+            <span class="form-submit-label">Parolni yangilash</span>
+            <span class="password-reset-spinner" aria-hidden="true" hidden></span>
+            <span class="form-submit-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+        <div class="form-success password-reset-complete" id="password-reset-complete" role="status" aria-live="polite" hidden>
+          <p>Parolingiz yangilandi. Endi yangi parol bilan hisobingizga kiring.</p>
+          <a href="/login/">Kirish sahifasiga o‘tish</a>
+        </div>
+      </section>
+
+    </div>
+  </section>
+</main>
 {% endblock %}
-{% block scripts %}<script type="module" src="{% static 'frontend/js/account.js' %}"></script>{% endblock %}
+{% block scripts %}
+<script type="module" src="{% static 'frontend/js/account.js' %}"></script>
+<script type="module" src="{% static 'frontend/js/password-reset.js' %}"></script>
+{% endblock %}

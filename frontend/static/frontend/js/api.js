@@ -35,10 +35,11 @@ function friendlyError(status) {
 }
 
 export class ApiError extends Error {
-  constructor(status, message = friendlyError(status)) {
+  constructor(status, message = friendlyError(status), payload = null) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    this.payload = payload;
   }
 }
 
@@ -104,7 +105,8 @@ export async function apiRequest(path, options = {}, retry = true) {
     if (await refreshAccess()) return apiRequest(path, options, false);
   }
   const payload = await readPayload(response);
-  if (!response.ok) throw new ApiError(response.status);
+  if (!response.ok)
+    throw new ApiError(response.status, friendlyError(response.status), payload);
   return payload;
 }
 

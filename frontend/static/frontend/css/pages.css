@@ -260,6 +260,129 @@
   text-decoration: none;
 }
 
+.login-form-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.login-form-links a:last-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.password-reset-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 86px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.password-reset-header .brand {
+  color: var(--ink);
+  font: 36px/1 var(--blackletter);
+  text-decoration: none;
+}
+
+.auth-view[hidden] {
+  display: none;
+}
+
+.password-reset-help {
+  margin: -3px 0 0;
+  color: var(--muted);
+  font: 12px/1.55 var(--serif);
+}
+
+.password-reset-field {
+  display: grid;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.password-reset-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-reset-control input {
+  min-height: 46px;
+  padding-right: 52px;
+}
+
+.password-visibility-toggle {
+  position: absolute;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.password-visibility-toggle:hover {
+  color: var(--accent);
+}
+
+.password-visibility-toggle svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.auth-reset-submit[aria-busy="true"] {
+  cursor: progress;
+}
+
+.password-reset-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: password-reset-spin 0.7s linear infinite;
+}
+
+.password-reset-spinner[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .password-reset-spinner {
+    animation: none;
+    border-top-color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+@keyframes password-reset-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.password-reset-complete p {
+  margin: 0 0 10px;
+}
+
+.password-reset-complete a {
+  color: #40583a;
+  font-weight: 700;
+}
+
 .auth-panel {
   align-self: center;
   max-width: 500px;
@@ -314,6 +437,11 @@
   color: var(--accent);
   font-weight: 700;
   text-decoration: none;
+}
+
+.form-switch a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .form-error,

@@ -313,6 +313,10 @@
   .auth-panel {
     padding: 6px 0;
   }
+  .login-form-links {
+    align-items: flex-start;
+    flex-direction: column;
+  }
   .profile-head {
     gap: 12px;
     padding: 21px 0 17px;
