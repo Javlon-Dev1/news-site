@@ -17,4 +17,5 @@ urlpatterns = [
     path('save-articles/', SavedArticleView.as_view()),
     path('password-reset/', PasswordResetRequestView.as_view()),
     path("password-reset/<str:uid>/<str:token>/", PasswordResetConfirmView.as_view()),
+    path('ad/', AdvertisementListView.as_view())
 ]

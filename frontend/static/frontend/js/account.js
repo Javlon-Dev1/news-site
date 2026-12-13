@@ -83,18 +83,19 @@ function savedArticleMarkup(saved) {
   const image = safeUrl(article.image);
   return (
     '<article class="saved-article-row" data-saved-item>' +
+    '<a class="saved-article-link" href="/news/' +
+    encodeURIComponent(article.slug) +
+    '/">' +
     (image
       ? '<img src="' + escapeHtml(image) + '" alt="" loading="lazy">'
       : '<span class="saved-article-image-empty" aria-hidden="true"></span>') +
     '<div class="saved-article-copy"><span class="eyebrow">' +
     escapeHtml(article.category?.name || "Yangiliklar") +
-    '</span><a href="/news/' +
-    encodeURIComponent(article.slug) +
-    '/"><h3>' +
+    '</span><h3>' +
     escapeHtml(article.title || "Maqola") +
-    "</h3></a><p>" +
+    "</h3><p>" +
     escapeHtml(article.short_description || "") +
-    "</p></div>" +
+    "</p></div></a>" +
     (saved.id == null
       ? ""
       : '<button class="saved-article-remove" type="button" data-saved-id="' +

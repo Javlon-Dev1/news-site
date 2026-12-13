@@ -123,7 +123,7 @@ function renderArticle(story, relatedStories) {
         "</div>"
       : "") +
     '<div class="article-actions" role="group" aria-label="Maqola amallari">' +
-    '<button class="article-action-button save-article-button" type="button"><span aria-hidden="true">▣</span>Saqlash</button>' +
+    '<button class="article-action-button save-article-button" type="button" aria-pressed="false"><span aria-hidden="true">▣</span>Saqlash</button>' +
     '<button class="article-action-button share-toggle" type="button" aria-expanded="false" aria-controls="article-share-panel"><span aria-hidden="true">↗</span>Ulashish</button>' +
     '<button class="article-action-button comment-toggle" type="button" aria-expanded="false" aria-controls="comment-form-slot"><span aria-hidden="true">✎</span>Izoh yozish</button>' +
     '</div><p class="save-article-status" role="status" aria-live="polite"></p>' +
@@ -155,6 +155,14 @@ function renderArticle(story, relatedStories) {
 
   const saveButton = $(".save-article-button", page);
   const saveStatus = $(".save-article-status", page);
+  let savedArticleId = null;
+  function setSavedState(isSaved) {
+    saveButton.innerHTML =
+      '<span aria-hidden="true">▣</span>' +
+      (isSaved ? "Olib tashlash" : "Saqlash");
+    saveButton.classList.toggle("is-saved", isSaved);
+    saveButton.setAttribute("aria-pressed", String(isSaved));
+  }
   const shareToggle = $(".share-toggle", page);
   const sharePanel = $("#article-share-panel", page);
   const commentToggle = $(".comment-toggle", page);
@@ -179,10 +187,12 @@ function renderArticle(story, relatedStories) {
     try {
       const payload = await apiRequest("/save-articles/");
       const saved = Array.isArray(payload) ? payload : payload.results || [];
-      if (saved.some((item) => String(item.article?.id) === String(story.id))) {
-        saveButton.textContent = "Saqlandi";
-        saveButton.disabled = true;
-        saveButton.classList.add("is-saved");
+      const savedItem = saved.find(
+        (item) => String(item.article?.id) === String(story.id),
+      );
+      if (savedItem) {
+        savedArticleId = savedItem.id;
+        setSavedState(true);
         saveStatus.textContent = "Bu maqola profilingizda saqlangan.";
       }
     } catch {}
@@ -196,17 +206,29 @@ function renderArticle(story, relatedStories) {
       return;
     }
     saveButton.disabled = true;
-    saveStatus.textContent = "Saqlanmoqda…";
+    const removing = savedArticleId != null;
+    saveStatus.textContent = removing ? "Olib tashlanmoqda…" : "Saqlanmoqda…";
     try {
-      await apiRequest(
-        "/save-article/" + encodeURIComponent(story.id) + "/view/",
-        { method: "POST" },
-      );
-      saveButton.textContent = "Saqlandi";
-      saveButton.classList.add("is-saved");
-      saveStatus.textContent = "Maqola profilingizga saqlandi.";
+      if (removing) {
+        await apiRequest(
+          "/save-article/" + encodeURIComponent(savedArticleId) + "/view/",
+          { method: "DELETE" },
+        );
+        savedArticleId = null;
+        setSavedState(false);
+        saveStatus.textContent = "Maqola saqlanganlardan olib tashlandi.";
+      } else {
+        const saved = await apiRequest(
+          "/save-article/" + encodeURIComponent(story.id) + "/view/",
+          { method: "POST" },
+        );
+        savedArticleId = saved?.id ?? null;
+        setSavedState(true);
+        saveStatus.textContent = "Maqola profilingizga saqlandi.";
+      }
     } catch (error) {
       saveStatus.textContent = error.message;
+    } finally {
       saveButton.disabled = false;
     }
   });

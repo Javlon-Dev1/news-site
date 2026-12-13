@@ -8,7 +8,7 @@ from django.utils.encoding import force_bytes
 from django.core.mail import send_mail
 from django.conf import settings
 from django.contrib.auth import get_user_model
-
+from datetime import date
 User = get_user_model()
 
 class ChangePasswordSerializer(serializers.Serializer):
@@ -177,3 +177,24 @@ class SavedArticleSerializer(serializers.ModelSerializer):
     class Meta:
         model = SavedArticle
         fields = ['id', 'user', 'article', 'created_at']
+
+class AdvertisementSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Advertisement
+        fields = ['id', 'title', 'image', 'text', 'position', 'url', 'created_at', 'updated_at', 'start_date', 'end_date', 'is_active']
+
+    def validate(self, attrs):
+        if attrs['start_date'] >= attrs['end_date']:
+            raise serializers.ValidationError({'end_date': "Boshlanish sanasi tugash sanasidan oldinda"})
+        return attrs
+
+    def to_representation(self, instance):
+        today = date.today()
+        if instance.end_date <= today and instance.is_active:
+            instance.is_active = False
+            instance.save(update_fields=["is_active"])
+
+        return super().to_representation(instance)
+
+        

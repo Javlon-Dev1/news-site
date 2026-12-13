@@ -19,6 +19,7 @@ let title = "Yangiliklar";
 let categoryKind = "category";
 
 function filteredStories() {
+  if (page === "search") return allStories;
   if (categoryKind === "featured")
     return allStories.filter((story) => story.is_featured);
   if (categoryKind === "latest") return allStories;

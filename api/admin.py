@@ -29,9 +29,9 @@ class NewsAdmin(admin.ModelAdmin):
                 obj.is_sent_to_telegram = True
                 obj.save(update_fields=['is_sent_to_telegram'])
 
-
-
-
+@admin.register(Advertisement)
+class AdvertisementAdmin(admin.ModelAdmin):
+    list_display = ('title', 'position', 'is_active')
 
 admin.site.register(Category)
 admin.site.register(Tag)

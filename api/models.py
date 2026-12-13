@@ -94,7 +94,7 @@ class Comment(models.Model):
         related_name='comments'
     )
     text = models.TextField()
-    is_approved = models.BooleanField(default=False)
+    is_approved = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -112,3 +112,23 @@ class SavedArticle(models.Model):
                 name='unique_user_saved_article'
             )
         ]
+
+class Advertisement(models.Model):
+    POSITION_CHOICES = [
+        ('top', "Yuqori banner"),
+        ('sidebar', "Yon panel"),
+        ('in_feed', "Yangiliklar orasida")
+    ]
+
+    title = models.CharField(max_length=100)
+    image = models.ImageField(upload_to='ad/')
+    text = models.TextField()
+    position = models.CharField(max_length=20, choices=POSITION_CHOICES)
+    url = models.URLField(max_length=200)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    start_date = models.DateField(auto_now_add=False)
+    end_date = models.DateField(auto_now_add=False)
+    is_active = models.BooleanField(default=True)
+
+

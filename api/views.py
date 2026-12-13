@@ -190,3 +190,11 @@ class SavedArticleView(APIView):
             )
         article.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+class AdvertisementListView(APIView):
+    permission_classes = [permissions.AllowAny]
+    
+    def get(self, request):
+        advertisements = Advertisement.objects.filter(is_active=True)
+        serializer = AdvertisementSerializer(advertisements, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)

@@ -8,6 +8,7 @@ import {
   emptyState,
 } from "./utils.js";
 import { storyRow } from "./stories.js";
+import { advertisementsPromise, insertInFeedAds } from "./ads.js";
 
 const $ = (selector) => document.querySelector(selector);
 const seen = new Set();
@@ -140,6 +141,7 @@ function renderHome(feed) {
   const latest = takeUnique(stories, 8);
   $("#latest-section").hidden = !latest.length;
   $("#latest-list").innerHTML = latest.map((story) => storyRow(story)).join("");
+  advertisementsPromise.then(insertInFeedAds);
   const popular = takeUnique(
     [...stories].sort(
       (a, b) => Number(b.view_count || 0) - Number(a.view_count || 0),

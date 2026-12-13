@@ -50,6 +50,7 @@
       </form>
     </nav>
     <div class="ticker" id="ticker"><span class="ticker-label">BUGUN</span><div class="ticker-items" id="ticker-items" aria-live="polite"></div></div>
+    <aside class="ad-slot ad-slot-top" data-ad-slot="top" aria-label="Reklama" hidden></aside>
     <div class="notice" id="site-notice" role="status" hidden></div>
     <div id="main-content" tabindex="-1">{% block content %}{% endblock %}</div>
     <footer class="site-footer">
@@ -58,6 +59,7 @@
       <div><a href="/">Bosh sahifa</a><a href="/category/latest/">Yangiliklar</a><a href="/#about">Gazeta haqida</a><a href="/#contact">Aloqa</a><span>© <span id="year"></span> Kun gazetasi</span></div>
     </footer>
   </div>
+  <script type="module" src="{% static 'frontend/js/ads.js' %}"></script>
   <script type="module" src="{% static 'frontend/js/site.js' %}"></script>
   {% block scripts %}{% endblock %}
 </body>
